@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Финансовая грамотность у подростков</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:'Inter',sans-serif;background:linear-gradient(135deg,#e8f5e9,#ffffff);color:#1b5e20;scroll-behavior:smooth;animation:fadeIn 1s ease}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+header{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  background:url('https://images.unsplash.com/photo-1565514020179-026b92b84bb6') center/cover fixed no-repeat;
+}
+
+h1{font-size:2.2em;color:#2e7d32}
+.line{display:block;opacity:0;transform:translateY(20px);animation:lineFade .6s forwards}
+.line:nth-child(1){animation-delay:.2s}
+.line:nth-child(2){animation-delay:.4s}
+@keyframes lineFade{to{opacity:1;transform:translateY(0)}}
+
+nav{display:flex;justify-content:center;gap:20px;padding:15px;position:sticky;top:0;background:rgba(255,255,255,.6);backdrop-filter:blur(10px);z-index:10}
+nav a{padding:10px 20px;border-radius:30px;background:#fff;color:#2e7d32;text-decoration:none;transition:.3s;position:relative;overflow:hidden}
+nav a.active{background:#81c784}
+
+nav a::after{
+content:"";position:absolute;width:0;height:0;background:rgba(129,199,132,.4);
+border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);
+transition:.4s
+}
+nav a:active::after{width:200px;height:200px}
+
+.container{max-width:1100px;margin:auto;padding:20px}
+
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+
+.card{perspective:1000px;cursor:pointer;opacity:0;transform:translateY(40px);transition:.6s;min-height:160px}
+.card.visible{opacity:1;transform:translateY(0);animation:float 4s infinite}
+.card:nth-child(1){transition-delay:.1s}
+.card:nth-child(2){transition-delay:.2s}
+.card:nth-child(3){transition-delay:.3s}
+.card:nth-child(4){transition-delay:.4s}
+.card:nth-child(5){transition-delay:.5s}
+
+@keyframes float{
+0%{transform:translateY(0)}
+50%{transform:translateY(-6px)}
+100%{transform:translateY(0)}
+}
+
+.card:hover{transform:translateY(-8px) scale(1.03)}
+
+.card-inner{position:relative;width:100%;height:100%;transition:.6s;transform-style:preserve-3d}
+.card.flipped .card-inner{transform:rotateY(180deg)}
+
+.card-front,.card-back{
+position:absolute;width:100%;height:100%;backface-visibility:hidden;
+background:#fff;padding:20px;border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.08);
+display:flex;flex-direction:column;justify-content:center
+}
+.card-back{transform:rotateY(180deg)}
+
+section{
+margin-top:60px;background:#fff;padding:30px;border-radius:15px;
+opacity:0;transform:translateY(40px);transition:.6s;
+box-shadow:0 10px 25px rgba(0,0,0,.08)
+}
+section.visible{opacity:1;transform:translateY(0)}
+section:hover{box-shadow:0 15px 35px rgba(0,0,0,.15)}
+
+footer{text-align:center;padding:20px;background:#c8e6c9;margin-top:40px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>
+<span class="line">Финансовая грамотность</span>
+<span class="line">у подростков</span>
+</h1>
+</header>
+
+<nav>
+<a href="#topics">Темы</a>
+<a href="#author">Автор</a>
+</nav>
+
+<div class="container">
+
+<h2 id="topics">📚 Темы обучения</h2>
+
+<div class="card-grid">
+
+<div class="card" data-target="tools_reasons">
+<div class="card-inner">
+<div class="card-front"><h3>🧰 Инструменты</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+<div class="card" data-target="budget">
+<div class="card-inner">
+<div class="card-front"><h3>📊 Бюджет</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+<div class="card" data-target="safety">
+<div class="card-inner">
+<div class="card-front"><h3>🛟 Подушка</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+<div class="card" data-target="compare">
+<div class="card-inner">
+<div class="card-front"><h3>⚖️ Баланс</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+<div class="card" data-target="impulse">
+<div class="card-inner">
+<div class="card-front"><h3>🛍 Покупки</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+<div class="card" data-target="card">
+<div class="card-inner">
+<div class="card-front"><h3>💳 Карта</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+<div class="card" data-target="cyber">
+<div class="card-inner">
+<div class="card-front"><h3>🛡️ Мошенничество</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+<div class="card" data-target="credits">
+<div class="card-inner">
+<div class="card-front"><h3>💰 Кредиты</h3></div>
+<div class="card-back">Нажми ещё раз</div>
+</div>
+</div>
+
+</div>
+
+<!-- Разделы (сокращено для примера) -->
+<section id="budget"><h2>📊 Мой первый бюджет</h2><p>Бюджет — это план доходов и расходов...</p></section>
+<section id="safety"><h2>🛟 Финансовая подушка</h2><p>Запас денег на случай...</p></section>
+<section id="compare"><h2>⚖️ Сбережения vs Траты</h2><p>Баланс важен...</p></section>
+<section id="impulse"><h2>🛍 Спонтанные покупки</h2><p>Импульсивные траты...</p></section>
+<section id="card"><h2>💳 Банковская карта</h2><p>Инструмент для оплаты...</p></section>
+<section id="cyber"><h2>🛡️ Кибермошенничество</h2><p>Опасности в интернете...</p></section>
+<section id="credits"><h2>💰 Кредиты</h2><p>Деньги в долг...</p></section>
+
+<section id="author">
+<h2>Автор</h2>
+<p>Смоляр Давид</p>
+</section>
+
+</div>
+
+<footer>© 2026 Финансовая грамотность</footer>
+
+<script>
+const cards=document.querySelectorAll('.card')
+const sections=document.querySelectorAll('section')
+const navLinks=document.querySelectorAll('nav a')
+
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(e=>{
+if(e.isIntersecting){
+e.target.classList.add('visible')
+const id=e.target.id
+navLinks.forEach(link=>{
+link.classList.toggle('active',link.getAttribute('href')==='#'+id)
+})
+}
+})
+},{threshold:.4})
+
+cards.forEach(card=>{
+observer.observe(card)
+card.addEventListener('click',()=>{
+if(!card.classList.contains('flipped')){
+card.classList.add('flipped')
+}else{
+const el=document.getElementById(card.dataset.target)
+if(el)el.scrollIntoView({behavior:'smooth'})
+}
+})
+})
+
+sections.forEach(s=>observer.observe(s))
+</script>
+
+</body>
+</html>
